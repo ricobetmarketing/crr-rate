@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>March 2026 Free Spins Drop Retention Summary</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0c0c0c;
+      --card: #121212;
+      --card-2: #181818;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #ffffff;
+      --muted: #9b9b9b;
+      --green: #00ffb2;
+      --green-soft: rgba(0, 255, 178, 0.13);
+      --red: #ff3b3b;
+      --red-soft: rgba(255, 59, 59, 0.13);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.13);
+      --orange: #ff9f1c;
+      --orange-soft: rgba(255, 159, 28, 0.13);
+      --shadow-green: 0 0 48px rgba(0, 255, 178, 0.14);
+      --shadow-red: 0 0 48px rgba(255, 59, 59, 0.16);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(0, 255, 178, 0.16), transparent 34%),
+        radial-gradient(circle at 85% 8%, rgba(255, 59, 59, 0.16), transparent 34%),
+        linear-gradient(180deg, #050505 0%, #080808 45%, #030303 100%);
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 54px 0 72px;
+    }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #ffffff, var(--gold), #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 19px;
+      margin-bottom: 28px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 12px 17px;
+      font-weight: 800;
+    }
+
+    .hero-panel {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-panel-title {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .snapshot-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .snapshot-card .value {
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+
+    .snapshot-card .label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .green { color: var(--green); text-shadow: 0 0 14px rgba(0, 255, 178, 0.45); }
+    .red { color: var(--red); text-shadow: 0 0 14px rgba(255, 59, 59, 0.45); }
+    .gold { color: var(--gold); text-shadow: 0 0 14px rgba(255, 215, 0, 0.35); }
+
+    .section {
+      margin-top: 42px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-header p {
+      max-width: 520px;
+      color: var(--muted);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .market-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-card.br { box-shadow: var(--shadow-green); }
+    .market-card.mx { box-shadow: var(--shadow-red); }
+
+    .market-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .market-title {
+      font-size: 30px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      white-space: nowrap;
+    }
+
+    .segment {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+
+    .segment h3 {
+      font-size: 20px;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini-metric {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 18px;
+      padding: 15px;
+    }
+
+    .mini-metric .num {
+      font-size: 28px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .mini-metric .txt {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-item {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: var(--w);
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .insight-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    .insight-card h3 {
+      font-size: 30px;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .insight-card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .callout {
+      border: 1px solid rgba(255, 215, 0, 0.24);
+      background: var(--gold-soft);
+      color: #fff5b7;
+      border-radius: 20px;
+      padding: 18px;
+      font-weight: 800;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .focus-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .focus-card .emoji {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.07);
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .focus-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: 950;
+      margin-right: 10px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 38px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .market-grid,
+      .insight-grid,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .section-header p {
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 32px;
+      }
+
+      .snapshot-grid,
+      .metric-row {
+        grid-template-columns: 1fr;
+      }
+
+      .market-top {
+        display: block;
+      }
+
+      .tag {
+        display: inline-flex;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">March 2026 · Free Spins Drop Campaign</div>
+        <h1>Retention Summary</h1>
+        <p class="hero-copy">
+          March acquisition and reactivation were driven heavily by SMS blasting for the Free Spins Drop campaign. April return behavior shows that many players came mainly to claim free spins, with weak repeat-deposit retention.
+        </p>
+        <div class="hero-pills">
+          <div class="pill">BR Existing Return Rate: 60%</div>
+          <div class="pill">BR New Return Rate: 13%</div>
+          <div class="pill">MX Existing Return Rate: 57%</div>
+          <div class="pill">MX New Return Rate: 16%</div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-title">Overall Signal</div>
+        <div class="snapshot-grid">
+          <div class="snapshot-card">
+            <div class="value green">223</div>
+            <div class="label">Total April Returning Players</div>
+          </div>
+          <div class="snapshot-card">
+            <div class="value red">851</div>
+            <div class="label">Total Lost Players</div>
+          </div>
+          <div class="snapshot-card">
+            <div class="value gold">76%+</div>
+            <div class="label">Low Deposit / Free Spins Driven Segment</div>
+          </div>
+          <div class="snapshot-card">
+            <div class="value gold">541</div>
+            <div class="label">New Players Only 1 Deposit Then Lost</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Market Breakdown</h2>
+        <p>March player base, April return, and lost-player behavior by market.</p>
+      </div>
+
+      <div class="market-grid">
+        <article class="market-card br" style="--accent: var(--green); --tag-bg: var(--green-soft); --tag-color: var(--green); --glow: rgba(0,255,178,0.5);">
+          <div class="market-top">
+            <div class="market-title">Brazil</div>
+            <div class="tag">Green Market View</div>
+          </div>
+
+          <div class="segment">
+            <h3>Existing Players</h3>
+            <div class="metric-row">
+              <div class="mini-metric"><div class="num green">169</div><div class="txt">March Existing</div></div>
+              <div class="mini-metric"><div class="num green">102</div><div class="txt">Returned in April</div></div>
+              <div class="mini-metric"><div class="num red">67</div><div class="txt">Lost Players</div></div>
+            </div>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>Return Rate</span><span>60%</span></div><div class="bar-track"><div class="bar-fill" style="--w:60%; --accent: var(--green);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Lost Rate</span><span>40%</span></div><div class="bar-track"><div class="bar-fill" style="--w:40%; --accent: var(--red);"></div></div></div>
+            </div>
+          </div>
+
+          <div class="segment">
+            <h3>Lost Existing Player Frequency</h3>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>Returned 1 time</span><span>33 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:42%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 2 times</span><span>24 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:30%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 3 times</span><span>6 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:8%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 4+ times</span><span>16 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:20%; --accent: var(--gold);"></div></div></div>
+            </div>
+          </div>
+
+          <div class="segment">
+            <h3>New Players</h3>
+            <div class="metric-row">
+              <div class="mini-metric"><div class="num green">420</div><div class="txt">March New</div></div>
+              <div class="mini-metric"><div class="num green">55</div><div class="txt">Returned in April</div></div>
+              <div class="mini-metric"><div class="num red">365</div><div class="txt">Lost Players</div></div>
+            </div>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>New Player Return Rate</span><span>13%</span></div><div class="bar-track"><div class="bar-fill" style="--w:13%; --accent: var(--green);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Lost New Players With 1 Deposit Only</span><span>279 players / 76%</span></div><div class="bar-track"><div class="bar-fill" style="--w:76%; --accent: var(--red);"></div></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="market-card mx" style="--accent: var(--red); --tag-bg: var(--red-soft); --tag-color: var(--red); --glow: rgba(255,59,59,0.5);">
+          <div class="market-top">
+            <div class="market-title">Mexico</div>
+            <div class="tag">Red Market View</div>
+          </div>
+
+          <div class="segment">
+            <h3>Existing Players</h3>
+            <div class="metric-row">
+              <div class="mini-metric"><div class="num red">213</div><div class="txt">March Existing</div></div>
+              <div class="mini-metric"><div class="num red">121</div><div class="txt">Returned in April</div></div>
+              <div class="mini-metric"><div class="num gold">92</div><div class="txt">Lost Players</div></div>
+            </div>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>Return Rate</span><span>57%</span></div><div class="bar-track"><div class="bar-fill" style="--w:57%; --accent: var(--red);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Lost Rate</span><span>43%</span></div><div class="bar-track"><div class="bar-fill" style="--w:43%; --accent: var(--gold);"></div></div></div>
+            </div>
+          </div>
+
+          <div class="segment">
+            <h3>Lost Existing Player Frequency</h3>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>Returned 1 time</span><span>57 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:62%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 2 times</span><span>20 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:22%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 3 times</span><span>8 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:9%; --accent: var(--gold);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>Returned 4+ times</span><span>7 players</span></div><div class="bar-track"><div class="bar-fill" style="--w:8%; --accent: var(--gold);"></div></div></div>
+            </div>
+          </div>
+
+          <div class="segment">
+            <h3>New Players</h3>
+            <div class="metric-row">
+              <div class="mini-metric"><div class="num red">387</div><div class="txt">March New</div></div>
+              <div class="mini-metric"><div class="num red">60</div><div class="txt">Returned in April</div></div>
+              <div class="mini-metric"><div class="num gold">327</div><div class="txt">Lost Players</div></div>
+            </div>
+            <div class="bar-list">
+              <div class="bar-item"><div class="bar-label"><span>New Player Return Rate</span><span>16%</span></div><div class="bar-track"><div class="bar-fill" style="--w:16%; --accent: var(--red);"></div></div></div>
+              <div class="bar-item"><div class="bar-label"><span>New Players With 1 Deposit Only</span><span>262 players / 80%</span></div><div class="bar-track"><div class="bar-fill" style="--w:80%; --accent: var(--gold);"></div></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="insight-grid">
+        <div class="insight-card">
+          <h3>Main Presentation Summary</h3>
+          <p>
+            The Free Spins Drop SMS blasting successfully brought players back in March, but retention into April was weak, especially among new players.
+          </p>
+          <p>
+            Brazil had 420 new players in March, but only 55 returned in April. Mexico had 387 new players in March, but only 60 returned in April.
+          </p>
+          <p>
+            The strongest issue is one-time behavior: 76% of Brazil lost new players and 80% of Mexico lost new players only made one deposit before disappearing.
+          </p>
+          <div class="callout">
+            Key story: SMS blasting drives short-term campaign traffic, but many players are coming mainly for Free Spins Drop instead of building long-term deposit behavior.
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <h3>Risk Signal</h3>
+          <p><strong>Campaign dependency:</strong> Players react to free spins, but do not consistently return after claiming.</p>
+          <p><strong>Low-value concentration:</strong> More than 76% of the highlighted group sits in deposit 6 and below / low-repeat behavior.</p>
+          <p><strong>New-player leakage:</strong> New players show very high lost rates after March.</p>
+          <div class="callout">
+            Action needed: Convert promo-driven users into mission-driven repeat depositors.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Strategic Focus</h2>
+        <p>Recommended next steps to reduce one-time campaign behavior and improve April return quality.</p>
+      </div>
+
+      <div class="focus-grid">
+        <div class="focus-card">
+          <div class="emoji">🎯</div>
+          <h3>Improve Retention</h3>
+          <ul>
+            <li>Follow-up SMS after Free Spins Drop claim</li>
+            <li>Second-deposit mission within 48 hours</li>
+            <li>Reward players who return 2 to 3 times</li>
+          </ul>
+        </div>
+
+        <div class="focus-card">
+          <div class="emoji">💎</div>
+          <h3>Increase ARPU</h3>
+          <ul>
+            <li>VIP Targeting</li>
+            <li>Higher Deposit Tiers Mission In Rewards</li>
+            <li>Long Term Mission In Rewards</li>
+          </ul>
+        </div>
+
+        <div class="focus-card">
+          <div class="emoji">⚖️</div>
+          <h3>Balance Growth</h3>
+          <ul>
+            <li>Segment promo offers</li>
+            <li>Reduce low-value leakage</li>
+            <li>Rewards exposure</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="note">
+      Note: Brazil existing-player lost frequency breakdown provided totals 79 players, while lost existing players were listed as 67. Please verify if this breakdown refers to a wider low-return group.
+    </div>
+  </main>
+</body>
+</html>
